@@ -160,11 +160,10 @@ export default function ExpertiseSection() {
               >
                 <Image
                   src={currentImage}
-                  alt="Expertise showcase"
+                  alt="Ishtiaq Robin's areas of expertise — development, UI/UX design and branding showcase"
                   fill
-                  sizes="(max-w-7xl) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover hover:scale-[102%] transition-transform duration-700"
-                  priority
                 />
               </motion.div>
             </AnimatePresence>

@@ -14,7 +14,7 @@ export default function HomeContent() {
       <HeroSection />
       <TextMarquee />
 
-      <ScrollRevealText text="I'm Ishtiaq Robin, with over 3+ years of experience in design & development with strong focus on producing high quality & impactful digital experiences. I have worked with some of the most innovative industry leaders to help build their top-notch products." />
+      <ScrollRevealText text="I'm Ishtiaq Robin, with 3+ years of experience in design & development with strong focus on producing high quality & impactful digital experiences. I have worked with some of the most innovative industry leaders to help build their top-notch products." />
 
       <SelectedProjects />
       <ExpertiseSection />

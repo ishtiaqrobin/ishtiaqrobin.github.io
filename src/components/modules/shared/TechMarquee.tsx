@@ -241,7 +241,9 @@ const techLogos: TechLogo[] = [
   {
     node: <SiGithub />,
     title: "GitHub",
-    href: "https://github.com",
+    // Same destination as the hero/footer GitHub links (PERSONAL_INFO.github):
+    // identical link text must not point to different destinations.
+    href: "https://github.com/ishtiaqrobin",
     color: "text-black dark:text-white",
   },
   {
@@ -270,7 +272,10 @@ export default function TechMarquee() {
               //   title={`Visit ${logo.title} official site`}
               className="flex items-center gap-3 px-4 py-2 rounded-full bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-zinc-200 dark:hover:border-zinc-700 transition-all duration-300 group"
             >
+              {/* Decorative brand icon — the link already has visible text,
+                  so hide the icon from the accessibility tree. */}
               <div
+                aria-hidden="true"
                 className={`${logo.color} transition-colors duration-300 text-xl`}
               >
                 {logo.node}

@@ -30,6 +30,17 @@ export function AboutSection() {
 
   const resumeUrl = backendResumeUrl || PERSONAL_INFO.resumeUrl;
 
+  // Google Drive "/view" links open the Drive viewer; convert to the
+  // direct-download form so "My Resume" downloads the PDF instead.
+  const resumeDownloadUrl = (() => {
+    const match = resumeUrl.match(
+      /drive\.google\.com\/file\/d\/([^/]+)/,
+    );
+    return match
+      ? `https://drive.google.com/uc?export=download&id=${match[1]}`
+      : resumeUrl;
+  })();
+
   return (
     <section
       id="about"
@@ -98,7 +109,11 @@ export function AboutSection() {
 
             {/* Resume Button */}
             <div>
-              <Link href={resumeUrl} target="_blank" rel="noopener noreferrer">
+              <Link
+                href={resumeDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <HoverButton>My Resume</HoverButton>
               </Link>
             </div>
