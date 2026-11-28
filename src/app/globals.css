@@ -543,20 +543,22 @@
   animation: spin-slow 12s linear infinite;
 }
 
-/* Text Shine Effect*/
+/* Text Shine Effect — opacity-only shimmer (composited).
+   The previous version animated background-position, which forces a
+   repaint on every frame; opacity is GPU-composited. */
 @keyframes shine {
-  0% {
-    background-position: 200% center;
+  0%,
+  100% {
+    opacity: 1;
   }
 
-  100% {
-    background-position: -200% center;
+  50% {
+    opacity: 0.55;
   }
 }
 
 .animate-text-shine {
-  background-size: 200% auto;
-  animation: shine 4s linear infinite;
+  animation: shine 4s ease-in-out infinite;
 }
 
 /* Wave Hand Animation */
@@ -610,24 +612,22 @@
 /* Testimonials — add these rules inside your globals.css */
 
 /* ── Circular ring progress ──────────────────────────────────
-   stroke-dashoffset animates from full circumference → 0
-   over 8 seconds (matches AUTO_PLAY_DURATION).
-   The component passes --ring-circumference as an inline var.
-   React re-keys the element on each card change to restart.
+   Transform-only sweep: a quarter-arc circle rotates around the
+   avatar over 8 seconds (matches AUTO_PLAY_DURATION). The previous
+   version animated stroke-dashoffset, which is not composited and
+   forces a repaint every frame; transform is GPU-composited.
    ----------------------------------------------------------- */
-@keyframes testimonial-ring-fill {
-  from {
-    stroke-dashoffset: var(--ring-circumference);
-  }
-
+@keyframes testimonial-ring-rotate {
   to {
-    stroke-dashoffset: 0;
+    transform: rotate(360deg);
   }
 }
 
 .testimonial-ring-progress {
-  animation: testimonial-ring-fill 8s linear forwards;
-  will-change: stroke-dashoffset;
+  animation: testimonial-ring-rotate 8s linear infinite;
+  /* Rotate around the circle's own centre (SVG element). */
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 /* ── Text expand / collapse ──────────────────────────────────
