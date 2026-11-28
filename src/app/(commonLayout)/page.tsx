@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import HomeContent from "./HomeContent";
 
 export const metadata: Metadata = {
-  title: "Ishtiaq Robin — AI-Driven Software Engineer | AI Automation",
+  // NOTE: the root layout appends " — Ishtiaq Robin" via its title template,
+  // so the page title must not contain the name itself (it rendered twice).
+  title: "AI-Driven Software Engineer | AI Automation",
   description:
     "Welcome to the portfolio of Ishtiaq Robin — an AI-Driven Software Engineer specializing in modern web technologies, AI automation, and scalable full-stack solutions.",
   keywords: [
