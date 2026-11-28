@@ -177,6 +177,7 @@ export function Chatbot() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    aria-hidden="true"
                     className="w-4 h-4 text-text-primary"
                   >
                     <path d="M12 2c0 5.5-4.5 10-10 10 5.5 0 10 4.5 10 10 0-5.5 4.5-10 10-10-5.5 0-10-4.5-10-10z" />
@@ -186,7 +187,7 @@ export function Chatbot() {
                   <p className="text-sm text-text-primary font-medium leading-5">
                     Assistant{" "}
                     <span className="text-[#71717a] dark:text-[#a1a1aa]">
-                      build by Ishtiaq
+                      built by Ishtiaq
                     </span>
                   </p>
                   {/* <p className="text-xs text-muted-foreground mt-0.5">
@@ -245,6 +246,7 @@ export function Chatbot() {
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
+                        aria-hidden="true"
                         className="w-3.5 h-3.5 text-primary"
                       >
                         <path d="M12 2c0 5.5-4.5 10-10 10 5.5 0 10 4.5 10 10 0-5.5 4.5-10 10-10-5.5 0-10-4.5-10-10z" />
@@ -279,6 +281,7 @@ export function Chatbot() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    aria-hidden="true"
                     className="w-3.5 h-3.5 text-primary"
                   >
                     <path d="M12 2c0 5.5-4.5 10-10 10 5.5 0 10 4.5 10 10 0-5.5 4.5-10 10-10-5.5 0-10-4.5-10-10z" />

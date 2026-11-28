@@ -16,6 +16,7 @@ export default function ShimmerText({ children, className }: ShimmerTextProps) {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
         className="w-5 h-5 text-primary"
       >
         <path d="M12 2c0 5.5-4.5 10-10 10 5.5 0 10 4.5 10 10 0-5.5 4.5-10 10-10-5.5 0-10-4.5-10-10z" />

@@ -54,8 +54,8 @@ export default function ChatbotIcon() {
         {/* LEFT EYE */}
         <div
           ref={leftEyeRef}
-          className="w-5 bg-white rounded-full border-2 border-black flex items-center justify-center relative overflow-hidden transition-all duration-100"
-          style={{ height: isBlinking ? "1px" : "22px" }}
+          className="w-5 h-[22px] bg-white rounded-full border-2 border-black flex items-center justify-center relative overflow-hidden transition-transform duration-100"
+          style={{ transform: isBlinking ? "scaleY(0.05)" : "scaleY(1)" }}
         >
           <div
             className="w-2.5 h-2.5 bg-zinc-950 rounded-full absolute transition-transform duration-75 ease-out flex items-start justify-start p-0.5"
@@ -68,8 +68,8 @@ export default function ChatbotIcon() {
         {/* RIGHT EYE */}
         <div
           ref={rightEyeRef}
-          className="w-5 bg-white rounded-full border-2 border-black flex items-center justify-center relative overflow-hidden transition-all duration-100"
-          style={{ height: isBlinking ? "1px" : "22px" }}
+          className="w-5 h-[22px] bg-white rounded-full border-2 border-black flex items-center justify-center relative overflow-hidden transition-transform duration-100"
+          style={{ transform: isBlinking ? "scaleY(0.05)" : "scaleY(1)" }}
         >
           <div
             className="w-2.5 h-2.5 bg-zinc-950 rounded-full absolute transition-transform duration-75 ease-out flex items-start justify-start p-0.5"

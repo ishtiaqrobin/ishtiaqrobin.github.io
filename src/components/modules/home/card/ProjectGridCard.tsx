@@ -40,7 +40,7 @@ export default function ProjectGridCard({
                 src={project.thumbnail}
                 alt={project.title}
                 fill
-                sizes="(max-w-7xl) 50vw, 100vw"
+                sizes="(min-width: 1024px) 615px, (min-width: 640px) 90vw, 100vw"
                 className="object-cover"
               />
             ) : (

@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: "5mb",
     },
+    // Tree-shake the big icon/animation packages per import instead of
+    // pulling their whole barrel files into the homepage bundle.
+    optimizePackageImports: [
+      "react-icons",
+      "lucide-react",
+      "framer-motion",
+      "motion",
+      "@tabler/icons-react",
+    ],
   },
   async rewrites() {
     return [
@@ -20,6 +29,12 @@ const nextConfig: NextConfig = {
 
   },
   images: {
+    // Serve AVIF/WebP where the browser supports them, and cap the
+    // generated widths so project thumbnails are not served at 1463px
+    // for a ~615px display slot.
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 640],
     remotePatterns: [
       {
         protocol: "https",

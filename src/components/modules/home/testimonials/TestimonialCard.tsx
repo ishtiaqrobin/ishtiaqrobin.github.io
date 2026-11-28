@@ -41,7 +41,9 @@ function CircularProgress({
         strokeWidth={strokeWidth}
         className="text-zinc-200 dark:text-zinc-700"
       />
-      {/* Animated progress ring — re-keyed on each card change to restart */}
+      {/* Animated progress ring — a quarter-arc that rotates around the
+          avatar (transform-only, see globals.css). Re-keyed on each card
+          change to restart. */}
       <circle
         key={animKey}
         cx={size / 2}
@@ -51,10 +53,9 @@ function CircularProgress({
         stroke="currentColor"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
-        strokeDasharray={circumference}
-        strokeDashoffset={circumference}
+        strokeDasharray={circumference / 4}
+        strokeDashoffset={0}
         className="text-primary testimonial-ring-progress"
-        style={{ "--ring-circumference": circumference } as React.CSSProperties}
       />
     </svg>
   );

@@ -44,6 +44,19 @@ export default function Testimonials() {
 
   // ── Slider state ──────────────────────────────────────────────────────────
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Counter display index — updated only once the slide has finished, so
+  // the "01 / 02" counter never disagrees with the card on screen while
+  // the old card is still sliding out (AnimatePresence popLayout).
+  const [displayedIndex, setDisplayedIndex] = useState(0);
+  const displayedIndexTimer = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+  useEffect(() => {
+    return () => {
+      if (displayedIndexTimer.current)
+        clearTimeout(displayedIndexTimer.current);
+    };
+  }, []);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [isSliding, setIsSliding] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -164,6 +177,14 @@ export default function Testimonials() {
       setIsExpanded(false);
       setCurrentIndex(nextIndex);
       setRingKey((k) => k + 1);
+      // Sync the counter with the card once the slide lands, not while
+      // the outgoing card is still visible.
+      if (displayedIndexTimer.current)
+        clearTimeout(displayedIndexTimer.current);
+      displayedIndexTimer.current = setTimeout(
+        () => setDisplayedIndex(nextIndex),
+        SLIDE_DURATION_S * 1000,
+      );
       setTimeout(() => setIsSliding(false), SLIDE_DURATION_S * 1000 + 50);
     },
     [isSliding],
@@ -340,8 +361,10 @@ export default function Testimonials() {
               </button>
 
               <span className="text-sm font-normal leading-3.5 tracking-widest text-text-primary w-[58px] text-center">
-                {total > 0 ? String(currentIndex + 1).padStart(2, "0") : "00"} /{" "}
-                {String(total).padStart(2, "0")}
+                {total > 0
+                  ? String(displayedIndex + 1).padStart(2, "0")
+                  : "00"}{" "}
+                / {String(total).padStart(2, "0")}
               </span>
 
               <button
