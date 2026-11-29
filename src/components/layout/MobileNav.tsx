@@ -48,7 +48,10 @@ export function MobileNav() {
           </Link>
 
           {/* Book a call button  */}
-          <Link href="https://cal.com/ishtiaqrobin">
+          {/* aria-label: the button is hidden until scrolled, so screen readers /
+              Lighthouse would otherwise see a link with no discernible name.
+              No visual change. */}
+          <Link href="https://cal.com/ishtiaqrobin" aria-label="Book a call">
             <div
               className={`
               ${scrolled ? "flex items-center" : "hidden"}

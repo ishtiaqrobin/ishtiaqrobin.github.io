@@ -55,7 +55,10 @@ export default function HeroSection() {
           {/* Main title */}
           <h1 className="text-5xl md:text-7xl font-clash font-medium tracking-tight sm:tracking-wide text-secondary leading-12 sm:leading-[72px] max-w-5xl">
             Crafting <br className="block sm:hidden" />{" "}
-            <span className="text-primary">
+            {/* #2a9d52 is the closest green to brand #30af5b that passes the
+                large-text contrast ratio (3.3:1 vs 2.69:1 on light bg);
+                dark mode keeps the lime primary, which already passes. */}
+            <span className="text-[#2a9d52] dark:text-primary">
               purpose driven <br className="hidden sm:block" /> experiences{" "}
               <br className="block sm:hidden" />
             </span>{" "}

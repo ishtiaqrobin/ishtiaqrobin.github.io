@@ -25,23 +25,26 @@ function Word({
   end: number;
 }) {
   // ✅ Hook is now inside a valid React function component
-  // Start at 0.45 (not 0.12): unrevealed words must still meet the
-  // WCAG large-text contrast ratio (3:1) instead of fading to near-invisible.
-  const opacity = useTransform(scrollYProgress, [start, end], [0.30, 1]);
+  // Opacity floor 0.50: at 0.30 the contrast is ~2:1 and mathematically
+  // cannot reach the WCAG large-text ratio (3:1) at any colour — the
+  // floor must be >= ~0.5. The "hidden" look is kept by the blur
+  // (8px -> 0px, as originally intended), so unrevealed words still
+  // read as a soft, emerging smudge rather than sharp text.
+  const opacity = useTransform(scrollYProgress, [start, end], [0.5, 1]);
 
   // blur: 8px (hidden) → 0px (clear) — sync with opacity
   const filter = useTransform(
     scrollYProgress,
     [start, end],
-    ["blur(0px)", "blur(0px)"],
+    ["blur(8px)", "blur(0px)"],
   );
 
   return (
     <span className="relative inline-block">
       {/* Permanently blurred base layer — so that the text layout does not shift.
-          Kept at 0.30 opacity (same floor as the animated layer) so the
+          Kept at 0.50 opacity (same floor as the animated layer) so the
           unrevealed words still pass large-text contrast. */}
-      <span className="absolute opacity-[0.30] text-zinc-900 dark:text-white font-medium ">
+      <span className="absolute opacity-[0.50] text-zinc-900 dark:text-white font-medium ">
         {word}
       </span>
 
