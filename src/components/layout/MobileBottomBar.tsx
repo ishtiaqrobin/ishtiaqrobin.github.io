@@ -56,10 +56,11 @@ export default function MobileBottomBar() {
                 {/* ১ম টেক্সট: হভার করলে ওপরে উঠে যাবে */}
                 <span
                   className={`block text-xs font-medium tracking-wide transition-transform duration-300 ease-in-out group-hover:-translate-y-full ${
-                    // Active label: #2a9d52 is the closest green to brand
-                    // #30af5b that passes text contrast (3.5:1 vs 2.83:1);
-                    // the icon above keeps the bright brand green.
-                    isActive ? "text-[#2a9d52] dark:text-primary" : "text-text-primary"
+                    // Active label: #15803d passes normal-text contrast
+                    // (5.02:1 on white — a 12px label needs 4.5:1, which
+                    // #2a9d52's 3.48:1 cannot reach); the icon above keeps
+                    // the bright brand green.
+                    isActive ? "text-[#15803d] dark:text-primary" : "text-text-primary"
                   }`}
                 >
                   {link.name}
@@ -68,7 +69,7 @@ export default function MobileBottomBar() {
                 {/* ২য় টেক্সট: নিচ থেকে ওপরে উঠে আসবে */}
                 <span
                   className={`absolute top-0 left-0 block text-xs font-medium tracking-wide text-center w-full transition-transform duration-300 ease-in-out translate-y-full group-hover:translate-y-0 ${
-                    isActive ? "text-[#2a9d52] dark:text-primary" : "text-zinc-900 dark:text-white"
+                    isActive ? "text-[#15803d] dark:text-primary" : "text-zinc-900 dark:text-white"
                   }`}
                 >
                   {link.name}

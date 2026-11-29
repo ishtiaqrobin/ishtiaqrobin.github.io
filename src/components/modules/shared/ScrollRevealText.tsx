@@ -25,32 +25,39 @@ function Word({
   end: number;
 }) {
   // ✅ Hook is now inside a valid React function component
-  // Opacity floor 0.30: at 0.30 the contrast is ~2:1 and mathematically
+  // Opacity floor 0.50: at 0.30 the contrast is ~2:1 and mathematically
   // cannot reach the WCAG large-text ratio (3:1) at any colour — the
-  // floor must be >= ~0.30. The "hidden" look is kept by the blur
-  // (0px -> 0px, as originally intended), so unrevealed words still
+  // floor must be >= ~0.5. The "hidden" look is kept by the blur
+  // (8px -> 0px, as originally intended), so unrevealed words still
   // read as a soft, emerging smudge rather than sharp text.
-  const opacity = useTransform(scrollYProgress, [start, end], [0.3, 1]);
+  const opacity = useTransform(scrollYProgress, [start, end], [0.5, 1]);
 
+  // blur: 8px (hidden) → 0px (clear) — sync with opacity
   const filter = useTransform(
     scrollYProgress,
     [start, end],
-    ["blur(0px)", "blur(0px)"],
+    ["blur(8px)", "blur(0px)"],
   );
 
   return (
     <span className="relative inline-block">
       {/* Permanently blurred base layer — so that the text layout does not shift.
-          Kept at 0.30 opacity (same floor as the animated layer) so the
+          Kept at 0.50 opacity (same floor as the animated layer) so the
           unrevealed words still pass large-text contrast. */}
-      <span className="absolute opacity-[0.30] text-zinc-900 dark:text-white font-medium ">
+      <span className="absolute opacity-[0.50] text-zinc-900 dark:text-white font-medium ">
         {word}
       </span>
 
       {/* Scroll-driven animated layer */}
       <motion.span
         style={{ opacity, filter }}
-        className="relative text-secondary font-medium"
+        // Same colour as the base layer (zinc-900 / white in dark mode):
+        // text-secondary is #c0c0cf in light mode, which is 1.69:1 on the
+        // section background even at full opacity and can never pass.
+        // The visible look barely changes — the base layer already showed
+        // through — but each layer now passes large-text contrast on its
+        // own (3.33:1 at the 0.50 floor, up to ~19:1 when revealed).
+        className="relative text-zinc-900 dark:text-white font-medium"
       >
         {word}
       </motion.span>
