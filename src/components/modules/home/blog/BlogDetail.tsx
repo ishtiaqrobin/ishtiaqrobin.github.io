@@ -38,20 +38,20 @@ export default function BlogDetail({
     next,
 }: BlogDetailProps) {
     return (
-        <article className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <article className="mx-auto w-full max-w-6xl px-4 sm:px-6 pt-24 pb-16">
             {/* BREADCRUMBS */}
-            <nav className="mb-8 flex items-center gap-1 text-sm leading-5 text-text-primary font-normal">
+            <nav className="mt-1 mb-4 flex items-center gap-1 text-sm leading-5 text-text-primary font-normal">
                 <Link href="/">
                     <Home className="w-4 h-4" />
                 </Link>
                 <RiArrowRightSLine className="w-5 h-5" />
                 <Link href="/blogs">Blogs</Link>
                 <RiArrowRightSLine className="w-5 h-5" />
-                <span className="truncate max-w-[60vw] sm:max-w-md">{blog.title}</span>
+                <span>{blog.title}</span>
             </nav>
 
             {/* Header */}
-            <header className="mx-auto max-w-3xl">
+            <header className="">
                 {blog.tags?.length > 0 && (
                     <div className="mb-4 flex flex-wrap gap-1.5">
                         {blog.tags.map((t) => (
@@ -62,7 +62,7 @@ export default function BlogDetail({
                     </div>
                 )}
 
-                <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+                <h1 className="text-3xl font-bold font-display leading-tight tracking-tight sm:text-4xl md:text-5xl">
                     {blog.title}
                 </h1>
 
@@ -96,7 +96,7 @@ export default function BlogDetail({
 
             {/* Cover */}
             {blog.thumbnail && (
-                <div className="relative mx-auto mt-8 aspect-video w-full max-w-4xl overflow-hidden rounded-2xl border bg-muted">
+                <div className="relative mx-auto mt-8 aspect-video w-full max-w-6xl overflow-hidden rounded-2xl border bg-muted">
                     <Image
                         src={blog.thumbnail}
                         alt={blog.coverImageAlt || blog.title}
@@ -110,7 +110,7 @@ export default function BlogDetail({
             )}
 
             {/* Actions */}
-            <div className="mx-auto mt-8 max-w-3xl">
+            <div className="mt-8">
                 <BlogActions
                     blogId={blog.id}
                     slug={blog.slug}
