@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Eye, Calendar, User, ArrowLeft, ArrowRight } from "lucide-react";
+import { Clock, Eye, Calendar, User, ArrowLeft, ArrowRight, Home } from "lucide-react";
+import { RiArrowRightSLine } from "react-icons/ri";
 import type { IBlog, IBlogComment, ITocItem } from "@/types/blog.type";
 import BlogActions from "./BlogActions";
 import CommentSection from "./CommentSection";
 import BlogCard from "./BlogCard";
+import BlogOnThisPageMenu from "./BlogOnThisPageMenu";
 
 interface BlogDetailProps {
     blog: IBlog;
@@ -37,14 +39,16 @@ export default function BlogDetail({
 }: BlogDetailProps) {
     return (
         <article className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-            {/* Back */}
-            <Link
-                href="/blogs"
-                className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-                <ArrowLeft className="h-4 w-4" />
-                All posts
-            </Link>
+            {/* BREADCRUMBS */}
+            <nav className="mb-8 flex items-center gap-1 text-sm leading-5 text-text-primary font-normal">
+                <Link href="/">
+                    <Home className="w-4 h-4" />
+                </Link>
+                <RiArrowRightSLine className="w-5 h-5" />
+                <Link href="/blogs">Blogs</Link>
+                <RiArrowRightSLine className="w-5 h-5" />
+                <span className="truncate max-w-[60vw] sm:max-w-md">{blog.title}</span>
+            </nav>
 
             {/* Header */}
             <header className="mx-auto max-w-3xl">
@@ -169,21 +173,7 @@ export default function BlogDetail({
                 {toc.length > 1 && (
                     <aside className="hidden w-56 shrink-0 lg:block">
                         <div className="sticky top-24">
-                            <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                                On this page
-                            </p>
-                            <nav className="space-y-1 border-l">
-                                {toc.map((item) => (
-                                    <a
-                                        key={item.id}
-                                        href={`#${item.id}`}
-                                        className={`block border-l-2 border-transparent py-1 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground ${item.level === 3 ? "pl-6" : "pl-3"
-                                            }`}
-                                    >
-                                        {item.text}
-                                    </a>
-                                ))}
-                            </nav>
+                            <BlogOnThisPageMenu toc={toc} />
                         </div>
                     </aside>
                 )}
