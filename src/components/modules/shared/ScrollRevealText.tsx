@@ -27,7 +27,7 @@ function Word({
   // ✅ Hook is now inside a valid React function component
   // Start at 0.45 (not 0.12): unrevealed words must still meet the
   // WCAG large-text contrast ratio (3:1) instead of fading to near-invisible.
-  const opacity = useTransform(scrollYProgress, [start, end], [0.45, 1]);
+  const opacity = useTransform(scrollYProgress, [start, end], [0.30, 1]);
 
   // blur: 8px (hidden) → 0px (clear) — sync with opacity
   const filter = useTransform(
@@ -39,9 +39,9 @@ function Word({
   return (
     <span className="relative inline-block">
       {/* Permanently blurred base layer — so that the text layout does not shift.
-          Kept at 0.45 opacity (same floor as the animated layer) so the
+          Kept at 0.30 opacity (same floor as the animated layer) so the
           unrevealed words still pass large-text contrast. */}
-      <span className="absolute opacity-[0.45] text-zinc-900 dark:text-white font-medium ">
+      <span className="absolute opacity-[0.30] text-zinc-900 dark:text-white font-medium ">
         {word}
       </span>
 

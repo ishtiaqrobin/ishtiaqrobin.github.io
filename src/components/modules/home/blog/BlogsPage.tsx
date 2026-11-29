@@ -93,8 +93,8 @@ export default function BlogsPage({ blogs, tags }: BlogsPageProps) {
                                 resetPage();
                             }}
                             className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${activeTag === null
-                                    ? "border-primary bg-primary text-primary-foreground"
-                                    : "hover:bg-muted"
+                                ? "border-primary bg-primary text-primary-foreground dark:text-accent"
+                                : "hover:bg-muted"
                                 }`}
                         >
                             All
@@ -108,8 +108,8 @@ export default function BlogsPage({ blogs, tags }: BlogsPageProps) {
                                     resetPage();
                                 }}
                                 className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${activeTag === t.slug
-                                        ? "border-primary bg-primary text-primary-foreground"
-                                        : "hover:bg-muted"
+                                    ? "border-primary bg-primary text-primary-foreground dark:text-accent"
+                                    : "hover:bg-muted"
                                     }`}
                             >
                                 {t.name}
@@ -185,8 +185,8 @@ export default function BlogsPage({ blogs, tags }: BlogsPageProps) {
                                 type="button"
                                 onClick={() => setPage(n)}
                                 className={`h-9 w-9 rounded-md text-sm transition-colors ${n === safePage
-                                        ? "bg-primary text-primary-foreground"
-                                        : "hover:bg-muted"
+                                    ? "bg-primary text-primary-foreground"
+                                    : "hover:bg-muted"
                                     }`}
                             >
                                 {n}

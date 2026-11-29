@@ -53,9 +53,10 @@ function CircularProgress({
         stroke="currentColor"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
-        strokeDasharray={circumference / 4}
-        strokeDashoffset={0}
+        strokeDasharray={circumference}
+        strokeDashoffset={circumference}
         className="text-primary testimonial-ring-progress"
+        style={{ "--ring-circumference": circumference } as React.CSSProperties}
       />
     </svg>
   );
