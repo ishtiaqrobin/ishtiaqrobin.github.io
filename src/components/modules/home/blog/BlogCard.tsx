@@ -41,7 +41,7 @@ export default function BlogCard({ blog, featured = false }: BlogCardProps) {
                     />
                 ) : (
                     <div className="flex h-full items-center justify-center bg-linear-to-br from-primary/10 to-primary/5">
-                        <span className="text-4xl font-bold text-primary/20">
+                        <span className="text-4xl font-clash font-medium tracking-tight text-primary/20">
                             {blog.title.charAt(0).toUpperCase()}
                         </span>
                     </div>
@@ -72,7 +72,7 @@ export default function BlogCard({ blog, featured = false }: BlogCardProps) {
                 )}
 
                 <h3
-                    className={`font-bold leading-snug tracking-tight transition-colors group-hover:text-primary ${featured ? "text-2xl md:text-3xl" : "text-lg"
+                    className={`text-secondary font-clash font-medium leading-snug tracking-tight transition-colors group-hover:text-primary ${featured ? "text-2xl md:text-3xl" : "text-lg"
                         }`}
                 >
                     {blog.title}

@@ -62,7 +62,7 @@ export default function BlogDetail({
                     </div>
                 )}
 
-                <h1 className="text-3xl font-bold font-display leading-tight tracking-tight sm:text-4xl md:text-5xl">
+                <h1 className="text-4xl lg:text-5xl text-secondary font-clash font-medium tracking-tight">
                     {blog.title}
                 </h1>
 

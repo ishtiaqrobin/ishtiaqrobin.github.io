@@ -2,12 +2,13 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search, FileText, ChevronLeft, ChevronRight } from "lucide-react";
 import type { IBlog, IBlogTag } from "@/types/blog.type";
 import BlogCard from "./BlogCard";
+import ShimmerText from "../../shared/ShimmerText";
+import HoverButton from "../../shared/HoverButton";
 
 const PAGE_SIZE = 9;
 
@@ -58,15 +59,12 @@ export default function BlogsPage({ blogs, tags }: BlogsPageProps) {
     const resetPage = () => setPage(1);
 
     return (
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-            {/* Header */}
-            <div className="mb-10 text-center">
-                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-                    Blog
-                </h1>
-                <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
+        <div className="container-custom pt-28 sm:pt-40 pb-12 sm:pb-16 transition-colors duration-300  min-h-screen">
+            <div className="mb-8 max-w-7xl">
+                <ShimmerText className="mb-3.5">Blog</ShimmerText>
+                <h2 className="text-4xl lg:text-5xl text-secondary font-clash font-medium tracking-tight">
                     Thoughts on software engineering, AI, and building things for the web.
-                </p>
+                </h2>
             </div>
 
             {/* Search + tag filters */}
@@ -207,14 +205,14 @@ export default function BlogsPage({ blogs, tags }: BlogsPageProps) {
             )}
 
             {/* Back link */}
-            <div className="mt-16 text-center">
-                <Link
-                    href="/"
-                    className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                >
-                    ← Back to home
-                </Link>
-            </div>
+            <Link
+                href="/"
+                className="mt-12 flex justify-center"
+            >
+                <HoverButton>
+                    Back to home
+                </HoverButton>
+            </Link>
         </div>
     );
 }
