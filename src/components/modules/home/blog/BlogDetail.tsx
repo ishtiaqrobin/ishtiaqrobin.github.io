@@ -62,7 +62,7 @@ export default function BlogDetail({
                     </div>
                 )}
 
-                <h1 className="text-4xl lg:text-5xl text-secondary font-clash font-medium tracking-tight">
+                <h1 className="text-4xl text-secondary font-clash font-semibold tracking-tight">
                     {blog.title}
                 </h1>
 
@@ -124,7 +124,7 @@ export default function BlogDetail({
                 {/* Article */}
                 <div className="min-w-0 flex-1">
                     <div
-                        className="prose prose-neutral dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-bold prose-a:text-primary prose-a:underline-offset-2 prose-img:rounded-xl prose-pre:rounded-xl"
+                        className="prose prose-neutral dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-secondary prose-a:text-primary prose-a:underline-offset-2 prose-img:rounded-xl prose-pre:rounded-xl [&_h1]:font-[family-name:var(--font-clash-display)] [&_h2]:font-[family-name:var(--font-clash-display)] [&_h3]:font-[family-name:var(--font-clash-display)] [&_h4]:font-[family-name:var(--font-clash-display)]"
                         dangerouslySetInnerHTML={{ __html: html }}
                     />
 
