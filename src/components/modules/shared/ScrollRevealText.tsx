@@ -36,7 +36,7 @@ function Word({
   const filter = useTransform(
     scrollYProgress,
     [start, end],
-    ["blur(8px)", "blur(0px)"],
+    ["blur(0px)", "blur(0px)"],
   );
 
   return (
