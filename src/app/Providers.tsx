@@ -1,14 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { Toaster } from "sonner";
 import { usePathname } from "next/navigation";
-
-const SmoothScrollProvider = dynamic(
-  () => import("@/providers/SmoothScrollProvider"),
-  { ssr: false },
-);
+// Static import (NOT next/dynamic with ssr:false): the provider only
+// touches Lenis/GSAP inside useEffect, so it is SSR-safe — and a
+// dynamic ssr:false import here skipped the ENTIRE page content during
+// prerender, leaving the first-load HTML blank (BAILOUT_TO_CLIENT_SIDE_RENDERING).
+import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

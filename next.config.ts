@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: "5mb",
     },
+    // Inline the Tailwind CSS bundle into the HTML instead of serving it
+    // as a separate render-blocking stylesheet. On Slow 4G the 38 KiB
+    // CSS file delayed first paint by ~600 ms (blank white frames in the
+    // PageSpeed filmstrip); inlining removes that request entirely.
+    inlineCss: true,
     // Tree-shake the big icon/animation packages per import instead of
     // pulling their whole barrel files into the homepage bundle.
     optimizePackageImports: [
