@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import ProjectsPage from "@/components/modules/home/project/ProjectsPage";
 import CtaSection from "@/components/modules/shared/CtaSection";
 import { env } from "@/env";
@@ -92,7 +93,22 @@ export default async function ProjectPage() {
 
   return (
     <div>
-      <ProjectsPage projects={projects} categories={categories} />
+      {/* useSearchParams() inside ProjectsPage requires a Suspense
+          boundary, otherwise the build fails at prerender time. */}
+      <Suspense
+        fallback={
+          <section className="container-custom pt-28 sm:pt-40 pb-12 sm:pb-16 min-h-screen">
+            <div className="mb-8 max-w-2xl">
+              <p className="mb-3.5">My Work</p>
+              <h2 className="text-4xl lg:text-5xl text-secondary font-clash font-medium tracking-tight">
+                Creating next level digital products
+              </h2>
+            </div>
+          </section>
+        }
+      >
+        <ProjectsPage projects={projects} categories={categories} />
+      </Suspense>
       <CtaSection />
     </div>
   );
