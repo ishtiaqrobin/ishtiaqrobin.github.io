@@ -8,6 +8,12 @@ interface Project {
   isPublished: boolean;
 }
 
+interface Blog {
+  slug: string;
+  updatedAt: string;
+  status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+}
+
 async function getPublishedProjects(): Promise<Project[]> {
   try {
     const res = await fetch(
@@ -22,8 +28,26 @@ async function getPublishedProjects(): Promise<Project[]> {
   }
 }
 
+async function getPublishedBlogs(): Promise<Blog[]> {
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/blogs?limit=100`,
+      { next: { revalidate: 3600 } },
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    const blogs: Blog[] = data.data ?? [];
+    return blogs.filter((blog) => blog.status === "PUBLISHED");
+  } catch {
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await getPublishedProjects();
+  const [projects, blogs] = await Promise.all([
+    getPublishedProjects(),
+    getPublishedBlogs(),
+  ]);
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -40,6 +64,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${BASE_URL}/projects`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/blogs`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
@@ -77,5 +107,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...projectPages];
+  const blogPages: MetadataRoute.Sitemap = blogs.map((blog) => ({
+    url: `${BASE_URL}/blogs/${blog.slug}`,
+    lastModified: new Date(blog.updatedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...projectPages, ...blogPages];
 }
