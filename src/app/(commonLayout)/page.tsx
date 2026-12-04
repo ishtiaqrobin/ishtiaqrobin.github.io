@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomeContent from "./HomeContent";
+import FaqSchema from "@/components/seo/FaqSchema";
 
 export const metadata: Metadata = {
   // NOTE: the root layout appends " — Ishtiaq Robin" via its title template,
@@ -62,5 +63,10 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <HomeContent />;
+  return (
+    <>
+      <FaqSchema />
+      <HomeContent />
+    </>
+  );
 }

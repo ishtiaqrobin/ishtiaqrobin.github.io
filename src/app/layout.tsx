@@ -5,6 +5,7 @@ import Providers from "./Providers";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Chatbot } from "@/components/layout/Chatbot";
+import PersonSchema from "@/components/seo/PersonSchema";
 
 // ─── Satoshi (Root / Body Font) ───
 const Satoshi = localFont({
@@ -119,6 +120,7 @@ export default function RootLayout({
         className={`${Satoshi.variable} ${ClashDisplay.variable} antialiased relative min-h-screen`}
       >
         <Providers>
+          <PersonSchema />
           {/* 
             ─── TOP FADE OVERLAY ───
             pointer-events-none is given so that it doesn't interfere with mouse clicks or scrolling.

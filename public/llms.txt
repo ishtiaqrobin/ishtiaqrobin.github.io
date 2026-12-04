@@ -1,0 +1,36 @@
+# Ishtiaq Robin
+
+> AI-Driven Software Engineer and AI automation builder based in Bangladesh, working with clients globally. Builds full-stack web applications with Next.js, React, TypeScript, Express, Prisma and PostgreSQL, and AI-powered content and commerce automation systems (Amazon affiliate pipelines, LLM writing tools, ASIN data tooling). Available for work.
+
+## About
+
+- [About Ishtiaq Robin](https://ishtiaqrobin.vercel.app/about): background, experience and areas of expertise (web development, UI/UX design, branding, design systems, mentoring).
+- [Contact](https://ishtiaqrobin.vercel.app/contact): hire or collaborate.
+
+## Projects
+
+- [Amazon ASIN Scraper](https://ishtiaqrobin.vercel.app/projects/amazon-asin-scraper): standalone tool that collects Amazon product data (ASINs, prices, stock, images, video) with live dp verification and a US-location browser profile.
+- [Amazon Tube Pro](https://ishtiaqrobin.vercel.app/projects/amazon-tube-pro): pipeline that turns a keyword and ASINs into complete product-review videos.
+- [Ez Writer — Amazon Blog Writer](https://ishtiaqrobin.vercel.app/projects/ez-writer-amazon-blog-writer): LLM-orchestrated Amazon affiliate article generator publishing to WordPress.
+- [Union Council Platform](https://ishtiaqrobin.vercel.app/projects/union-council-platform): local-government service platform issuing certificates and licenses for union councils, with payments and document workflows.
+- [Friends Juice Bar](https://ishtiaqrobin.vercel.app/projects/friends-juice-bar): juice bar ordering and management system.
+- [Kaitorishouten Buyback Platform](https://ishtiaqrobin.vercel.app/projects/kaitorishouten-buyback-platform): product buyback platform.
+- [SpotSync API](https://ishtiaqrobin.vercel.app/projects/spotsync-api): concurrency-safe booking API.
+- [Kroydot C2B](https://ishtiaqrobin.vercel.app/projects/kroydot-customer-to-business): customer-to-business platform.
+
+## Blog
+
+- [Union Council Platform Architecture](https://ishtiaqrobin.vercel.app/blogs/union-council-platform-architecture): how the Union Council platform is structured (Prisma models, payments, SMS, deployment).
+- [Amazon Tube Pro Pipeline](https://ishtiaqrobin.vercel.app/blogs/amazon-tube-pro-video-pipeline): how the Amazon Tube Pro pipeline writes scripts, generates voiceover, assembles video and builds thumbnails.
+- [SpotSync Concurrency-Safe Booking](https://ishtiaqrobin.vercel.app/blogs/spotsync-concurrency-safe-booking): preventing double-bookings under concurrency.
+- [Ez Writer LLM Orchestration](https://ishtiaqrobin.vercel.app/blogs/ez-writer-llm-orchestration): orchestrating LLM calls in the Ez Writer blog generator.
+
+## Profiles
+
+- GitHub: https://github.com/ishtiaqrobin
+- YouTube (Smart Picks): https://www.youtube.com/@SmartPicks36
+
+## Optional
+
+- [All projects](https://ishtiaqrobin.vercel.app/projects)
+- [All blog posts](https://ishtiaqrobin.vercel.app/blogs)
